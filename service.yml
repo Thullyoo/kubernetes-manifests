@@ -1,0 +1,12 @@
+apiVersion: 
+kind: Service
+metadata:
+  name: mynodeapp-service
+spec:
+  selector:
+    app: mynodeapp-pod
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP

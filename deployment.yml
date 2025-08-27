@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mynodeapp-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mynodeapp-pod
+  template:
+    metadata:
+      labels:
+        app: mynodeapp-pod
+    spec:
+      containers:
+      - name: mynodeapp-container
+        image: thullyodev/mynodeapp
+        ports:
+        - containerPort: 3000 
